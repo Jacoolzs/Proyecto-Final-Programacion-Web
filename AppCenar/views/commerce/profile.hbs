@@ -1,0 +1,48 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-4 text-center">Mi perfil</h3>
+
+        {{#if commerce.logo}}
+          <div class="text-center mb-4">
+            <img src="{{commerce.logo}}" alt="{{commerce.name}}" class="commerce-logo border">
+          </div>
+        {{/if}}
+
+        <form action="/commerce/profile" method="POST" enctype="multipart/form-data">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="openingTime" class="form-label">Hora de apertura</label>
+              <input type="time" class="form-control" id="openingTime" name="openingTime" value="{{or old.openingTime commerce.openingTime}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="closingTime" class="form-label">Hora de cierre</label>
+              <input type="time" class="form-control" id="closingTime" name="closingTime" value="{{or old.closingTime commerce.closingTime}}" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label">Teléfono</label>
+            <input type="text" class="form-control" id="phone" name="phone" value="{{or old.phone commerce.phone}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{or old.email userProfile.email}}" required>
+          </div>
+
+          <div class="mb-4">
+            <label for="logo" class="form-label">Logo del comercio (opcional)</label>
+            <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="/commerce" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-danger px-4">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

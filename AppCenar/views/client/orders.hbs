@@ -1,0 +1,30 @@
+<h2 class="fw-bold mb-4">Mis pedidos</h2>
+
+{{#if orders.length}}
+  <div class="row g-3">
+    {{#each orders}}
+      <div class="col-12">
+        <a href="/client/orders/{{_id}}" class="text-decoration-none text-dark">
+          <div class="card shadow-sm border-0 card-hover">
+            <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <img src="{{commerce.logo}}" alt="{{commerce.name}}" class="commerce-logo">
+                <div>
+                  <h5 class="fw-bold mb-1">{{commerce.name}}</h5>
+                  <div class="text-muted small">{{items.length}} productos &middot; {{formatDate createdAt}}</div>
+                </div>
+              </div>
+
+              <div class="text-end">
+                <span class="badge bg-{{statusColor status}} mb-1">{{statusText status}}</span>
+                <div class="fw-bold text-danger fs-5">{{formatMoney total}}</div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="alert alert-info">Aún no has realizado pedidos.</div>
+{{/if}}

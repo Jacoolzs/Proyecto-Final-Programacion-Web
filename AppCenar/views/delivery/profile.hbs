@@ -1,0 +1,42 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-4 text-center">Mi perfil</h3>
+
+        {{#if profile.profileImage}}
+          <div class="text-center mb-4">
+            <img src="{{profile.profileImage}}" alt="Foto de perfil" class="profile-avatar border">
+          </div>
+        {{/if}}
+
+        <form action="/delivery/profile" method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="firstName" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="firstName" name="firstName" value="{{or old.firstName profile.firstName}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="lastName" class="form-label">Apellido</label>
+            <input type="text" class="form-control" id="lastName" name="lastName" value="{{or old.lastName profile.lastName}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label">Teléfono</label>
+            <input type="text" class="form-control" id="phone" name="phone" value="{{or old.phone profile.phone}}" required>
+          </div>
+
+          <div class="mb-4">
+            <label for="profileImage" class="form-label">Foto de perfil (opcional)</label>
+            <input type="file" class="form-control" id="profileImage" name="profileImage" accept="image/*">
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="/delivery" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-danger px-4">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

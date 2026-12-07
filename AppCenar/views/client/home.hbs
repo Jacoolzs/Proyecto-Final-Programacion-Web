@@ -1,0 +1,23 @@
+<div class="mb-4">
+  <h2 class="fw-bold">¿Qué deseas pedir hoy?</h2>
+  <p class="text-muted mb-0">Selecciona un tipo de comercio para explorar opciones disponibles.</p>
+</div>
+
+{{#if commerceTypes.length}}
+  <div class="row g-4">
+    {{#each commerceTypes}}
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="/client/commerces/{{_id}}" class="text-decoration-none text-dark">
+          <div class="card h-100 shadow-sm border-0 card-hover text-center p-3">
+            <div class="card-body d-flex flex-column align-items-center justify-content-center">
+              <img src="{{icon}}" alt="{{name}}" class="type-icon mb-3">
+              <h5 class="card-title fw-semibold mb-0">{{name}}</h5>
+            </div>
+          </div>
+        </a>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="alert alert-info">No hay tipos de comercio disponibles por el momento.</div>
+{{/if}}

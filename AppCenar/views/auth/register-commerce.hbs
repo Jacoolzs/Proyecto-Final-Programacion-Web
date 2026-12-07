@@ -1,0 +1,76 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="card-title fw-bold mb-4 text-center">Registrarse como comercio</h3>
+
+        <form action="/register-commerce" method="POST" enctype="multipart/form-data">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="name" class="form-label">Nombre del comercio</label>
+              <input type="text" class="form-control" id="name" name="name" value="{{old.name}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="userName" class="form-label">Nombre de usuario</label>
+              <input type="text" class="form-control" id="userName" name="userName" value="{{old.userName}}" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">Teléfono</label>
+              <input type="text" class="form-control" id="phone" name="phone" value="{{old.phone}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Correo</label>
+              <input type="email" class="form-control" id="email" name="email" value="{{old.email}}" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="openingTime" class="form-label">Hora de apertura</label>
+              <input type="time" class="form-control" id="openingTime" name="openingTime" value="{{old.openingTime}}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="closingTime" class="form-label">Hora de cierre</label>
+              <input type="time" class="form-control" id="closingTime" name="closingTime" value="{{old.closingTime}}" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="commerceType" class="form-label">Tipo de comercio</label>
+              <select class="form-select" id="commerceType" name="commerceType" required>
+                <option value="">Seleccione un tipo</option>
+                {{#each commerceTypes}}
+                  <option value="{{_id}}" {{#if (eq ../old.commerceType _id)}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="logo" class="form-label">Logo del comercio</label>
+              <input type="file" class="form-control" id="logo" name="logo" accept="image/*" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+              <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-3">
+            <a href="/" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-danger px-4">Registrar comercio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

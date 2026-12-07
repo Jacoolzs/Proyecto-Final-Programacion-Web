@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">Detalle del pedido</h2>
+  <a href="/delivery" class="btn btn-outline-secondary">Volver</a>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 pb-3 mb-3 border-bottom">
+      <div>
+        <h4 class="fw-bold mb-1">{{order.commerce.name}}</h4>
+        <div class="text-muted small">Fecha: {{formatDate order.createdAt}}</div>
+        {{#if (eq order.status 'InProgress')}}
+          <div class="text-muted small">Dirección de entrega: {{order.addressText}}</div>
+        {{/if}}
+      </div>
+      <span class="badge bg-{{statusColor order.status}} fs-6">{{statusText order.status}}</span>
+    </div>
+
+    <h5 class="fw-semibold mb-3">Productos</h5>
+    <ul class="list-group list-group-flush mb-4">
+      {{#each order.items}}
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-3">
+            <img src="{{image}}" alt="{{name}}" class="order-item-img">
+            <span class="fw-semibold">{{name}}</span>
+          </div>
+          <span>{{formatMoney price}}</span>
+        </li>
+      {{/each}}
+    </ul>
+
+    <div class="row justify-content-end">
+      <div class="col-md-4">
+        <div class="d-flex justify-content-between mb-1">
+          <span>Subtotal</span>
+          <span>{{formatMoney order.subtotal}}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-1">
+          <span>ITBIS ({{order.itbis}}%)</span>
+          <span>{{formatMoney order.itbisAmount}}</span>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Total</span>
+          <span class="text-danger">{{formatMoney order.total}}</span>
+        </div>
+      </div>
+    </div>
+
+    {{#if (eq order.status 'InProgress')}}
+      <div class="mt-4 text-end">
+        <form action="/delivery/orders/{{order._id}}/complete" method="POST" class="m-0">
+          <button type="submit" class="btn btn-success px-4">Completar pedido</button>
+        </form>
+      </div>
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<h2 class="fw-bold mb-4">Clientes</h2>
+
+{{#if clients.length}}
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Pedidos</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Estado</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each clients}}
+            <tr>
+              <td class="fw-semibold">{{firstName}}</td>
+              <td>{{lastName}}</td>
+              <td>{{orderCount}}</td>
+              <td>{{phone}}</td>
+              <td>{{email}}</td>
+              <td>
+                {{#if isActive}}
+                  <span class="badge bg-success">Activo</span>
+                {{else}}
+                  <span class="badge bg-secondary">Inactivo</span>
+                {{/if}}
+              </td>
+              <td class="text-end">
+                <form action="/admin/users/{{_id}}/status" method="POST" class="d-inline">
+                  {{#if isActive}}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Inactivar</button>
+                  {{else}}
+                    <button type="submit" class="btn btn-sm btn-outline-success">Activar</button>
+                  {{/if}}
+                </form>
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{{else}}
+  <div class="alert alert-info">No hay clientes registrados.</div>
+{{/if}}

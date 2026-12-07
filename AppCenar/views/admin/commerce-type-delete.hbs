@@ -1,0 +1,22 @@
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 text-center">
+        {{#if commerceType.icon}}
+          <img src="{{commerceType.icon}}" alt="{{commerceType.name}}" class="type-icon mb-3 border">
+        {{/if}}
+
+        <h4 class="fw-bold mb-3">¿Está seguro que desea eliminar este tipo de comercio y todos los comercios asociado a este tipo?</h4>
+        <p class="mb-1 fw-semibold">{{commerceType.name}}</p>
+        <p class="text-muted mb-4">{{commerceType.description}}</p>
+
+        <div class="d-flex justify-content-center gap-3">
+          <a href="/admin/commerce-types" class="btn btn-outline-secondary px-4">Cancelar</a>
+          <form action="/admin/commerce-types/delete/{{commerceType._id}}" method="POST" class="m-0">
+            <button type="submit" class="btn btn-danger px-4">Aceptar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

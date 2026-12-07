@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-4 text-center">{{#if isEdit}}Editar producto{{else}}Crear producto{{/if}}</h3>
+
+        {{#if isEdit}}
+          {{#if product.image}}
+            <div class="text-center mb-4">
+              <img src="{{product.image}}" alt="{{product.name}}" class="product-img border">
+            </div>
+          {{/if}}
+        {{/if}}
+
+        {{#unless categories.length}}
+          <div class="alert alert-warning">
+            Debes crear al menos una categoría antes de agregar productos.
+            <a href="/commerce/categories/create" class="alert-link">Crear categoría</a>
+          </div>
+        {{/unless}}
+
+        <form action="{{#if isEdit}}/commerce/products/edit/{{product._id}}{{else}}/commerce/products/create{{/if}}" method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="name" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{or old.name product.name}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Descripción</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required>{{or old.description product.description}}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="price" class="form-label">Precio</label>
+            <input type="number" step="0.01" min="0" class="form-control" id="price" name="price" value="{{or old.price product.price}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="category" class="form-label">Categoría</label>
+            <select class="form-select" id="category" name="category" required>
+              <option value="">Seleccione una categoría</option>
+              {{#each categories}}
+                <option value="{{_id}}" {{#if (eq (or ../old.category ../product.category) _id)}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label for="image" class="form-label">Foto {{#if isEdit}}(opcional){{/if}}</label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/*" {{#unless isEdit}}required{{/unless}}>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="/commerce/products" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-danger px-4">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

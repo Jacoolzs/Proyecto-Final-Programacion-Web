@@ -1,0 +1,58 @@
+<h2 class="fw-bold mb-4">Comercios</h2>
+
+{{#if commerces.length}}
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Logo</th>
+            <th>Nombre</th>
+            <th>Pedidos</th>
+            <th>Teléfono</th>
+            <th>Apertura</th>
+            <th>Cierre</th>
+            <th>Correo</th>
+            <th>Estado</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each commerces}}
+            <tr>
+              <td>
+                <img src="{{logo}}" alt="{{name}}" class="commerce-logo">
+              </td>
+              <td class="fw-semibold">{{name}}</td>
+              <td>{{orderCount}}</td>
+              <td>{{phone}}</td>
+              <td>{{openingTime}}</td>
+              <td>{{closingTime}}</td>
+              <td>{{user.email}}</td>
+              <td>
+                {{#if user.isActive}}
+                  <span class="badge bg-success">Activo</span>
+                {{else}}
+                  <span class="badge bg-secondary">Inactivo</span>
+                {{/if}}
+              </td>
+              <td class="text-end">
+                {{#if user}}
+                  <form action="/admin/users/{{user._id}}/status" method="POST" class="d-inline">
+                    {{#if user.isActive}}
+                      <button type="submit" class="btn btn-sm btn-outline-danger">Inactivar</button>
+                    {{else}}
+                      <button type="submit" class="btn btn-sm btn-outline-success">Activar</button>
+                    {{/if}}
+                  </form>
+                {{/if}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{{else}}
+  <div class="alert alert-info">No hay comercios registrados.</div>
+{{/if}}

@@ -1,0 +1,21 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="fw-bold mb-4 text-center">Editar configuración</h3>
+
+        <form action="/admin/config/edit" method="POST">
+          <div class="mb-4">
+            <label for="itbis" class="form-label">ITBIS (%)</label>
+            <input type="number" class="form-control" id="itbis" name="itbis" min="0" max="100" step="0.01" value="{{or old.itbis itbis}}" required>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <a href="/admin/config" class="btn btn-outline-secondary">Volver</a>
+            <button type="submit" class="btn btn-danger px-4">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

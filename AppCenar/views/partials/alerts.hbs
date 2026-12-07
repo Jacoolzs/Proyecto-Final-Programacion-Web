@@ -1,0 +1,19 @@
+{{#if errors.length}}
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <ul class="mb-0 ps-3">
+      {{#each errors}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+{{/if}}
+
+{{#if success.length}}
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    {{#each success}}
+      <div>{{this}}</div>
+    {{/each}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+{{/if}}
